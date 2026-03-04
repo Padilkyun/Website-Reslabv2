@@ -1,0 +1,193 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            Int      @id @default(autoincrement())
+  email         String   @unique
+  nama          String
+  nim           String
+  angkatan      String
+  umur          Int
+  hobi          String
+  password      String
+  emailVerified Boolean  @default(false)
+  emailToken    String?  @unique
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  peminjamans   Peminjaman[]
+}
+
+model Admin {
+  id       Int    @id @default(autoincrement())
+  username String @unique
+  password String
+}
+
+model Berita {
+  id      Int      @id @default(autoincrement())
+  title   String
+  date    DateTime
+  content String
+  image   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Separate models for each praktikum type
+
+model ParModule {
+  id             Int      @id @default(autoincrement())
+  title          String
+  file           String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model ParRegistration {
+  id                  Int      @id @default(autoincrement())
+  link                String
+  praktikumType       String   @default("par")
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+model ParSoftwareReq {
+  id                  Int      @id @default(autoincrement())
+  name                String
+  link                String?
+  file                String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+model SistemTertanamModule {
+  id             Int      @id @default(autoincrement())
+  title          String
+  file           String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model SistemTertanamRegistration {
+  id                  Int      @id @default(autoincrement())
+  link                String
+  praktikumType       String   @default("sistem-tertanam")
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+model SistemTertanamSoftwareReq {
+  id                  Int      @id @default(autoincrement())
+  name                String
+  link                String?
+  file                String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+model RangkaianListrikModule {
+  id             Int      @id @default(autoincrement())
+  title          String
+  file           String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model RangkaianListrikRegistration {
+  id                  Int      @id @default(autoincrement())
+  link                String
+  praktikumType       String   @default("rangkaian-listrik")
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+model RangkaianListrikSoftwareReq {
+  id                  Int      @id @default(autoincrement())
+  name                String
+  link                String?
+  file                String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+model Project {
+  id          Int      @id @default(autoincrement())
+  title       String
+  image       String?
+  date        DateTime
+  description String
+  type        String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Category {
+  id      Int      @id @default(autoincrement())
+  name    String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  barangs Barang[]
+}
+
+model Barang {
+  id         Int      @id @default(autoincrement())
+  name       String
+  image      String?
+  quantity   Int
+  categoryId Int
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  peminjamanItems PeminjamanItem[]
+}
+
+model Peminjaman {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status      String   @default("pending") // pending, approved, rejected
+  alasan      String?  // Reason for borrowing
+  rejectionReason String? // Reason for rejection
+  submittedAt DateTime @default(now())
+  approvedAt  DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  items       PeminjamanItem[]
+  resi        Resi?
+}
+
+model PeminjamanItem {
+  id            Int      @id @default(autoincrement())
+  peminjamanId  Int
+  peminjaman    Peminjaman @relation(fields: [peminjamanId], references: [id], onDelete: Cascade)
+  barangId      Int
+  barang        Barang   @relation(fields: [barangId], references: [id], onDelete: Cascade)
+  quantity      Int
+  returnRequestedQuantity Int @default(0)
+  returnedQuantity Int @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Resi {
+  id            Int      @id @default(autoincrement())
+  peminjamanId  Int      @unique
+  peminjaman    Peminjaman @relation(fields: [peminjamanId], references: [id], onDelete: Cascade)
+  printableData String   // JSON or HTML for printing
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}

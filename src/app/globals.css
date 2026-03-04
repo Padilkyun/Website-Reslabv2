@@ -1,0 +1,316 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.admin-bg {
+  background: url('/download.jpg') no-repeat center center fixed;
+  background-size: cover;
+}
+
+@keyframes breath-left-right {
+  0% {
+    background-position: -100% 0;
+  }
+  100% {
+    background-position: 100% 0;
+  }
+}
+.animate-breath-left-right {
+  background: linear-gradient(90deg, transparent, rgba(107,114,128,0.15), transparent);
+  background-size: 200% 100%;
+  animation: breath-left-right 6s ease-in-out infinite;
+}
+
+/* Liquid fill animation styles for sign up button */
+.liquid-fill {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.liquid-fill .liquid-fill-bg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  background: linear-gradient(45deg, #ff6b35, #f7931e);
+  transition: height 0.5s ease-in-out;
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.liquid-fill:hover .liquid-fill-bg {
+  height: 100%;
+}
+
+/* Glassmorphism base for cards */
+.glassmorphism-card {
+  background: rgba(55, 65, 81, 0.08); /* slate-700 tint */
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.6s ease-in-out;
+  transform: translateY(0) scale(1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* Hover pop-up with orange glow on group */
+.group:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(249, 115, 22, 0.3), 0 0 0 1px rgba(249, 115, 22, 0.1);
+  border-color: rgba(249, 115, 22, 0.2);
+}
+.groups:hover {
+  /* No transform or shadow to keep card still */
+}
+
+.groups:hover img {
+  transform: scale(1.3);
+  transition: transform 0.3s ease;
+}
+/* Glassmorphism card styles - no hover for general use */
+.glassmorphism-card {
+  background: rgba(55, 65, 81, 0.08); /* slate-700 tint */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(100, 116, 139, 0.18); /* cool gray border */
+  padding: 1rem 2rem;
+  border-radius: 1rem;
+  box-shadow: none;
+  transition: none;
+}
+
+/* About-specific glassmorphism card with hover effects */
+.about-glassmorphism-card {
+  background: rgba(0, 0, 0, 0.8); /* black body to hide orange */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(100, 116, 139, 0.18); /* cool gray border */
+  padding: 1rem 2rem;
+  border-radius: 1rem;
+  box-shadow: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.about-glassmorphism-card:hover {
+  border-color: rgba(249,115,22,0.4);
+  box-shadow: 0 0 20px rgba(249,115,22,0.5);
+}
+.about-glassmorphism-card::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(249,115,22,0.25) 90deg, transparent 180deg);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  clip-path: inset(2px);
+  transition: opacity 0.3s ease;
+}
+.about-glassmorphism-card:hover::before {
+  opacity: 1;
+}
+
+/* Liquid wave animation for circular backgrounds */
+@keyframes liquid-wave {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.liquid-wave {
+  background: linear-gradient(270deg, rgba(107,114,128,0.06), rgba(100,116,139,0.12), rgba(107,114,128,0.06));
+  background-size: 200% 200%;
+  animation: liquid-wave 3s ease-in-out infinite;
+  position: relative;
+  overflow: hidden;
+  border-radius: 9999px;
+}
+
+/* News card styles */
+.news-card {
+  background: rgba(128, 128, 128, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(128, 128, 128, 0.2);
+  border-radius: 1rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.news-card:hover {
+  border-color: rgba(100,116,139,0.4);
+  box-shadow: 0 0 20px rgba(249,115,22,0.5);
+  transform: scale(1.05);
+}
+
+.news-card::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(100,116,139,0.25) 90deg, transparent 180deg);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  clip-path: inset(2px);
+}
+
+.shadow-orange-glow {
+  box-shadow: 0 0 20px rgba(249, 115, 22, 0.5);
+}
+
+/* Liquid wave animation for hover */
+@keyframes wave {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+.liquid-wave-hover {
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-wave-hover::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: radial-gradient(circle, rgba(255, 165, 0, 0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  transition: width 0.6s ease-out, height 0.6s ease-out;
+}
+
+.group:hover .liquid-wave-hover::before {
+  width: 300%;
+  height: 300%;
+  animation: wave 0.6s ease-out;
+}
+
+.groups:hover .liquid-wave-hover::before {
+  width: 300%;
+  height: 300%;
+  animation: wave 0.6s ease-out;
+}
+
+/* Modal scale animation */
+@keyframes modalScale {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.modal-scale {
+  animation: modalScale 0.3s ease-out;
+}
+
+/* Peminjaman card styles */
+.peminjaman-card {
+  background: rgba(55, 65, 81, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(100, 116, 139, 0.18);
+  padding: 2rem;
+  border-radius: 1rem;
+  box-shadow: none;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  text-align: center;
+}
+
+.peminjaman-card:hover {
+  background: rgba(249, 115, 22, 0.8);
+  border-color: rgba(249, 115, 22, 0.4);
+}
+
+/* Looping background for lists */
+.looping-bg {
+  background-image: url('/ground.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-position: center;
+}
+
+/* Admin sidebar hover effects */
+.admin-sidebar-link {
+  position: relative;
+  transition: all 0.3s ease;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  margin: 0.25rem 0;
+}
+
+.admin-sidebar-link:hover {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.2), rgba(249, 115, 22, 0.1));
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.3);
+  transform: translateX(5px);
+}
+
+.admin-sidebar-link::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.4), rgba(249, 115, 22, 0.2));
+  border-radius: inherit;
+  transition: width 0.3s ease;
+  z-index: -1;
+}
+
+.admin-sidebar-link:hover::before {
+  width: 100%;
+}

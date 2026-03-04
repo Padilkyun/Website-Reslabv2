@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE `user` ALTER COLUMN `nim` DROP DEFAULT;
